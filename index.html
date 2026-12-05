@@ -1,0 +1,2203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A joyful, thoughtfully styled photo booth for weddings, parties, and brand events."
+    />
+    <meta name="theme-color" content="#f6f4ee" />
+    <title>Crystals Houston Photo Booth</title>
+    <link rel="icon" type="image/png" href="path/to/favicon.png" />
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #f6f4ee;
+        --paper-deep: #ebe8de;
+        --ink: #253c34;
+        --ink-soft: #66746d;
+        --green: #304c40;
+        --green-dark: #233a32;
+        --coral: #d9775d;
+        --coral-light: #f1c5b5;
+        --lime: #dce5b3;
+        --white: #fffefa;
+        --line: rgba(37, 60, 52, 0.16);
+        --serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+        --sans: 'Avenir Next', Avenir, 'Segoe UI', sans-serif;
+        --shadow: 0 24px 70px rgba(37, 60, 52, 0.12);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 6rem;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      img {
+        display: block;
+        width: 100%;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+
+      button,
+      a,
+      input,
+      select {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible,
+      select:focus-visible {
+        outline: 3px solid var(--coral);
+        outline-offset: 3px;
+      }
+
+      .skip-link {
+        position: absolute;
+        z-index: 20;
+        top: 0.75rem;
+        left: 0.75rem;
+        padding: 0.7rem 1rem;
+        transform: translateY(-160%);
+        border-radius: 999px;
+        background: var(--white);
+      }
+
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+
+      .announcement {
+        display: flex;
+        min-height: 36px;
+        align-items: center;
+        justify-content: center;
+        padding: 0.35rem 1rem;
+        background: var(--green-dark);
+        color: var(--white);
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-align: center;
+        text-transform: uppercase;
+      }
+
+      .site-header {
+        position: sticky;
+        z-index: 10;
+        top: 0;
+        border-bottom: 1px solid var(--line);
+        background: rgba(246, 244, 238, 0.95);
+        backdrop-filter: blur(14px);
+      }
+
+      .header-inner,
+      .section-inner,
+      .hero-inner,
+      .footer-inner {
+        width: min(1180px, calc(100% - 3rem));
+        margin-inline: auto;
+      }
+
+      .header-inner {
+        display: flex;
+        min-height: 82px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+      }
+
+      .brand {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 0.7rem;
+        color: var(--green-dark);
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 39px;
+        aspect-ratio: 1;
+        place-items: center;
+        border: 1px solid currentColor;
+        border-radius: 50%;
+      }
+
+      .brand-mark svg {
+        width: 21px;
+        height: 21px;
+      }
+
+      .brand-copy {
+        display: grid;
+        line-height: 1.1;
+      }
+
+      .brand-name {
+        font-family: var(--serif);
+        font-size: 1.12rem;
+        font-weight: 700;
+        letter-spacing: -0.035em;
+      }
+
+      .brand-caption {
+        margin-top: 0.25rem;
+        font-size: 0.57rem;
+        font-weight: 700;
+        letter-spacing: 0.19em;
+        text-transform: uppercase;
+      }
+
+      .primary-nav {
+        display: flex;
+        align-items: center;
+        gap: clamp(0.9rem, 2vw, 1.8rem);
+      }
+
+      .primary-nav a {
+        font-size: 0.76rem;
+        font-weight: 650;
+        transition: color 160ms ease;
+      }
+
+      .primary-nav a:hover {
+        color: var(--coral);
+      }
+
+      .primary-nav .nav-book {
+        padding: 0.72rem 1.05rem;
+        border-radius: 999px;
+        background: var(--green);
+        color: var(--white);
+      }
+
+      .primary-nav .nav-book:hover {
+        background: var(--green-dark);
+        color: var(--white);
+      }
+
+      .menu-toggle {
+        display: none;
+        width: 44px;
+        height: 44px;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        background: transparent;
+        color: var(--green-dark);
+        cursor: pointer;
+      }
+
+      .hero {
+        overflow: hidden;
+        padding: clamp(4rem, 8vw, 7rem) 0 clamp(4rem, 7vw, 6rem);
+      }
+
+      .hero-inner {
+        display: grid;
+        grid-template-columns: minmax(0, 0.96fr) minmax(360px, 1.04fr);
+        align-items: center;
+        gap: clamp(2.5rem, 7vw, 6.5rem);
+      }
+
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        margin: 0 0 1.15rem;
+        color: var(--green);
+        font-size: 0.67rem;
+        font-weight: 750;
+        letter-spacing: 0.19em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        width: 24px;
+        height: 1px;
+        background: var(--coral);
+        content: '';
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1,
+      h2,
+      h3 {
+        color: var(--green-dark);
+      }
+
+      h1,
+      h2 {
+        font-family: var(--serif);
+        font-weight: 500;
+        letter-spacing: -0.055em;
+      }
+
+      h1 {
+        max-width: 650px;
+        margin-bottom: 1.35rem;
+        font-size: clamp(3.55rem, 6.4vw, 6.6rem);
+        line-height: 0.98;
+      }
+
+      h1 em,
+      h2 em {
+        color: var(--coral);
+        font-weight: 500;
+      }
+
+      .hero-copy {
+        max-width: 475px;
+        margin-bottom: 1.8rem;
+        color: var(--ink-soft);
+        font-size: 1.03rem;
+      }
+
+      .button-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.8rem;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        gap: 0.55rem;
+        padding: 0.78rem 1.2rem;
+        border: 1px solid transparent;
+        border-radius: 999px;
+        cursor: pointer;
+        font-size: 0.78rem;
+        font-weight: 700;
+        transition:
+          background 160ms ease,
+          color 160ms ease,
+          transform 160ms ease;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+      }
+
+      .button-primary {
+        background: var(--green);
+        color: var(--white);
+      }
+
+      .button-primary:hover {
+        background: var(--green-dark);
+      }
+
+      .button-secondary {
+        border-color: var(--line);
+        background: transparent;
+        color: var(--green-dark);
+      }
+
+      .button-secondary:hover {
+        border-color: var(--green);
+      }
+
+      .button svg {
+        width: 15px;
+        height: 15px;
+      }
+
+      .hero-note {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        margin-top: 1.8rem;
+        color: var(--ink-soft);
+        font-size: 0.73rem;
+      }
+
+      .avatar-stack {
+        display: flex;
+        padding-left: 0.15rem;
+      }
+
+      .avatar {
+        display: grid;
+        width: 27px;
+        height: 27px;
+        margin-left: -0.15rem;
+        place-items: center;
+        border: 2px solid var(--paper);
+        border-radius: 50%;
+        background: var(--lime);
+        color: var(--green-dark);
+        font-family: var(--serif);
+        font-size: 0.67rem;
+      }
+
+      .avatar:nth-child(2) {
+        background: var(--coral-light);
+      }
+
+      .avatar:nth-child(3) {
+        background: #d7d1c5;
+      }
+
+      .hero-visual {
+        position: relative;
+        display: grid;
+        min-height: 510px;
+        grid-template-columns: 1fr 0.65fr;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .hero-photo {
+        overflow: hidden;
+        border-radius: 48% 48% 8px 8px;
+        background: var(--paper-deep);
+        box-shadow: var(--shadow);
+      }
+
+      .hero-photo img {
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .hero-photo-main {
+        height: min(490px, 42vw);
+        min-height: 360px;
+      }
+
+      .hero-photo-side {
+        height: 320px;
+        margin-top: 4rem;
+        border-radius: 8px 8px 48% 48%;
+        transform: rotate(3deg);
+      }
+
+      .photo-caption {
+        position: absolute;
+        right: 3%;
+        bottom: 1.2rem;
+        max-width: 180px;
+        padding: 0.8rem 1rem;
+        transform: rotate(-4deg);
+        border-radius: 3px;
+        background: var(--white);
+        box-shadow: 0 12px 30px rgba(37, 60, 52, 0.12);
+        color: var(--green-dark);
+        font-family: var(--serif);
+        font-size: 0.95rem;
+        text-align: center;
+      }
+
+      .hero-sticker {
+        position: absolute;
+        top: 4%;
+        right: 25%;
+        display: grid;
+        width: 88px;
+        aspect-ratio: 1;
+        place-content: center;
+        transform: rotate(10deg);
+        border-radius: 50%;
+        background: var(--lime);
+        color: var(--green-dark);
+        font-size: 0.6rem;
+        font-weight: 750;
+        letter-spacing: 0.08em;
+        line-height: 1.4;
+        text-align: center;
+        text-transform: uppercase;
+      }
+
+      .hero-sticker span {
+        font-family: var(--serif);
+        font-size: 1.35rem;
+        font-weight: 500;
+        letter-spacing: 0;
+      }
+
+      .section {
+        padding: clamp(4.5rem, 8vw, 7.5rem) 0;
+      }
+
+      .section-dark {
+        background: var(--green-dark);
+        color: rgba(255, 254, 250, 0.78);
+      }
+
+      .section-dark h2,
+      .section-dark h3 {
+        color: var(--white);
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 2rem;
+        margin-bottom: 2.7rem;
+      }
+
+      .section-heading h2 {
+        max-width: 650px;
+        margin-bottom: 0;
+        font-size: clamp(2.7rem, 5vw, 4.65rem);
+        line-height: 1.02;
+      }
+
+      .section-heading-copy {
+        max-width: 350px;
+        margin: 0 0 0.3rem;
+        color: var(--ink-soft);
+        font-size: 0.88rem;
+      }
+
+      .section-dark .section-heading-copy {
+        color: rgba(255, 254, 250, 0.67);
+      }
+
+      .gallery-note {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 0 0 1.3rem;
+        color: var(--ink-soft);
+        font-size: 0.75rem;
+      }
+
+      .gallery-note svg {
+        width: 15px;
+        height: 15px;
+        color: var(--coral);
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.2rem;
+      }
+
+      .gallery-card {
+        position: relative;
+        overflow: hidden;
+        min-height: 390px;
+        border-radius: 5px;
+        background: var(--paper-deep);
+      }
+
+      .gallery-card:nth-child(2) {
+        margin-top: 2.7rem;
+      }
+
+      .gallery-card img {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 450ms ease;
+      }
+
+      .gallery-card:hover img {
+        transform: scale(1.04);
+      }
+
+      .gallery-card::after {
+        position: absolute;
+        inset: 40% 0 0;
+        background: linear-gradient(transparent, rgba(20, 35, 29, 0.76));
+        content: '';
+      }
+
+      .gallery-label {
+        position: absolute;
+        z-index: 1;
+        right: 1.25rem;
+        bottom: 1.15rem;
+        left: 1.25rem;
+        color: var(--white);
+      }
+
+      .gallery-label span {
+        display: block;
+        margin-bottom: 0.3rem;
+        font-size: 0.62rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .gallery-label strong {
+        font-family: var(--serif);
+        font-size: 1.65rem;
+        font-weight: 500;
+      }
+
+      .experience-strip {
+        padding: 1.2rem 0;
+        border-block: 1px solid var(--line);
+      }
+
+      .experience-inner {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(1.5rem, 5vw, 4.5rem);
+        color: var(--green);
+        font-size: 0.67rem;
+        font-weight: 750;
+        letter-spacing: 0.13em;
+        text-align: center;
+        text-transform: uppercase;
+      }
+
+      .experience-inner span {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .experience-inner svg {
+        width: 16px;
+        height: 16px;
+        color: var(--coral);
+      }
+
+      .about-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+        align-items: center;
+        gap: clamp(3rem, 8vw, 7rem);
+      }
+
+      .about-photo-wrap {
+        position: relative;
+        max-width: 490px;
+      }
+
+      .about-photo {
+        overflow: hidden;
+        aspect-ratio: 0.86;
+        border-radius: 48% 48% 4px 4px;
+        background: var(--paper-deep);
+      }
+
+      .about-photo img {
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .about-stamp {
+        position: absolute;
+        right: -1.5rem;
+        bottom: 2rem;
+        display: grid;
+        width: 110px;
+        aspect-ratio: 1;
+        place-content: center;
+        transform: rotate(-8deg);
+        border: 1px solid var(--paper);
+        border-radius: 50%;
+        background: var(--coral);
+        color: var(--white);
+        font-family: var(--serif);
+        font-size: 1.05rem;
+        line-height: 1.1;
+        text-align: center;
+      }
+
+      .about-copy h2 {
+        max-width: 580px;
+        margin-bottom: 1.3rem;
+        font-size: clamp(2.8rem, 5vw, 4.5rem);
+        line-height: 1.02;
+      }
+
+      .about-copy p:not(.eyebrow) {
+        max-width: 510px;
+        color: var(--ink-soft);
+        font-size: 0.95rem;
+      }
+
+      .about-values {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.2rem;
+        margin: 1.8rem 0 2rem;
+      }
+
+      .about-value {
+        padding-top: 0.85rem;
+        border-top: 1px solid var(--line);
+      }
+
+      .about-value strong {
+        display: block;
+        margin-bottom: 0.2rem;
+        color: var(--green-dark);
+        font-family: var(--serif);
+        font-size: 1.15rem;
+        font-weight: 600;
+      }
+
+      .about-value span {
+        color: var(--ink-soft);
+        font-size: 0.75rem;
+      }
+
+      .reviews {
+        background: #e9e7dd;
+      }
+
+      .review-placeholder-note {
+        display: inline-block;
+        margin-top: 0.6rem;
+        padding: 0.32rem 0.65rem;
+        border: 1px solid rgba(37, 60, 52, 0.18);
+        border-radius: 999px;
+        color: var(--ink-soft);
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .review-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .review-card {
+        min-height: 245px;
+        padding: 1.5rem;
+        border: 1px solid rgba(37, 60, 52, 0.12);
+        border-radius: 4px;
+        background: var(--paper);
+      }
+
+      .review-status {
+        margin-bottom: 0.65rem;
+        color: var(--ink-soft);
+        font-size: 0.61rem;
+        font-weight: 750;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .review-card blockquote {
+        margin: 1.05rem 0 1.4rem;
+        color: var(--green-dark);
+        font-family: var(--serif);
+        font-size: 1.35rem;
+        line-height: 1.35;
+      }
+
+      .review-author {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        color: var(--ink-soft);
+        font-size: 0.72rem;
+      }
+
+      .review-author-mark {
+        display: grid;
+        width: 32px;
+        height: 32px;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--lime);
+        color: var(--green-dark);
+        font-family: var(--serif);
+        font-size: 0.85rem;
+      }
+
+      .booking-section {
+        background: var(--white);
+      }
+
+      .booking-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+        align-items: start;
+        gap: clamp(2rem, 5vw, 4.5rem);
+      }
+
+      .booking-intro {
+        max-width: 720px;
+        margin-bottom: 2rem;
+      }
+
+      .booking-intro h2 {
+        margin-bottom: 0.9rem;
+        font-size: clamp(2.8rem, 5vw, 4.7rem);
+        line-height: 1;
+      }
+
+      .booking-intro > p:last-child {
+        max-width: 570px;
+        margin-bottom: 0;
+        color: var(--ink-soft);
+      }
+
+      .calendar-card {
+        padding: clamp(1.15rem, 3vw, 1.8rem);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--paper);
+      }
+
+      .calendar-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1.3rem;
+      }
+
+      .calendar-top h3 {
+        margin: 0;
+        font-family: var(--serif);
+        font-size: 1.65rem;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+      }
+
+      .calendar-controls {
+        display: flex;
+        gap: 0.45rem;
+      }
+
+      .calendar-controls button {
+        display: grid;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        background: var(--white);
+        color: var(--green-dark);
+        cursor: pointer;
+      }
+
+      .calendar-controls button:hover:not(:disabled) {
+        border-color: var(--green);
+      }
+
+      .calendar-controls button:disabled {
+        cursor: not-allowed;
+        opacity: 0.4;
+      }
+
+      .calendar-controls svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .calendar-weekdays,
+      .calendar-days {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 0.3rem;
+      }
+
+      .calendar-weekdays {
+        margin-bottom: 0.45rem;
+      }
+
+      .calendar-weekdays span {
+        color: var(--ink-soft);
+        font-size: 0.64rem;
+        font-weight: 700;
+        text-align: center;
+      }
+
+      .calendar-day {
+        display: flex;
+        min-width: 0;
+        min-height: 58px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.05rem;
+        padding: 0.2rem 0.05rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: transparent;
+        color: var(--green-dark);
+        cursor: pointer;
+        transition:
+          border-color 140ms ease,
+          background 140ms ease,
+          color 140ms ease;
+      }
+
+      .calendar-day:hover:not(:disabled) {
+        border-color: var(--green);
+        background: var(--white);
+      }
+
+      .calendar-day-number {
+        font-size: 0.82rem;
+        font-weight: 700;
+        line-height: 1.15;
+      }
+
+      .calendar-day-status {
+        font-size: 0.48rem;
+        font-weight: 750;
+        letter-spacing: 0.04em;
+        line-height: 1.2;
+        text-transform: uppercase;
+      }
+
+      .calendar-day.is-open .calendar-day-status {
+        color: #63814f;
+      }
+
+      .calendar-day.is-booked {
+        background: #f2ded5;
+        color: #85503f;
+        cursor: not-allowed;
+      }
+
+      .calendar-day.is-booked .calendar-day-status {
+        color: #9c5744;
+      }
+
+      .calendar-day.is-past {
+        color: #a6aaa2;
+        cursor: not-allowed;
+      }
+
+      .calendar-day.is-today:not(.is-selected) {
+        border-color: rgba(48, 76, 64, 0.4);
+      }
+
+      .calendar-day.is-selected {
+        background: var(--green);
+        color: var(--white);
+      }
+
+      .calendar-day.is-selected .calendar-day-status {
+        color: var(--lime);
+      }
+
+      .calendar-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-top: 1.15rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--line);
+        color: var(--ink-soft);
+        font-size: 0.68rem;
+      }
+
+      .legend-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.38rem;
+      }
+
+      .legend-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #789166;
+      }
+
+      .legend-dot.booked {
+        background: var(--coral);
+      }
+
+      .legend-dot.past {
+        background: #c6c8c0;
+      }
+
+      .calendar-footnote {
+        margin: 0.8rem 0 0;
+        color: var(--ink-soft);
+        font-size: 0.68rem;
+      }
+
+      .booking-form-card {
+        position: sticky;
+        top: 112px;
+        padding: clamp(1.35rem, 3vw, 2rem);
+        border-radius: 8px;
+        background: var(--green-dark);
+        color: rgba(255, 254, 250, 0.76);
+      }
+
+      .booking-form-card h3 {
+        margin-bottom: 0.4rem;
+        color: var(--white);
+        font-family: var(--serif);
+        font-size: 2rem;
+        font-weight: 500;
+        letter-spacing: -0.035em;
+      }
+
+      .booking-form-card > p {
+        margin-bottom: 1.25rem;
+        font-size: 0.78rem;
+      }
+
+      .selected-date {
+        min-height: 42px;
+        margin-bottom: 1.2rem;
+        padding: 0.65rem 0.8rem;
+        border: 1px solid rgba(255, 254, 250, 0.24);
+        border-radius: 4px;
+        color: var(--lime);
+        font-size: 0.76rem;
+        font-weight: 650;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.8rem;
+      }
+
+      .form-field {
+        display: grid;
+        gap: 0.35rem;
+        margin-bottom: 0.85rem;
+      }
+
+      .form-field.full {
+        grid-column: 1 / -1;
+      }
+
+      .form-field label {
+        color: var(--white);
+        font-size: 0.69rem;
+        font-weight: 650;
+      }
+
+      .form-field input,
+      .form-field select {
+        width: 100%;
+        min-height: 44px;
+        padding: 0.6rem 0.72rem;
+        border: 1px solid rgba(255, 254, 250, 0.22);
+        border-radius: 4px;
+        background: rgba(255, 254, 250, 0.08);
+        color: var(--white);
+        font-size: 0.76rem;
+      }
+
+      .form-field input::placeholder {
+        color: rgba(255, 254, 250, 0.52);
+      }
+
+      .form-field select option {
+        background: var(--green-dark);
+        color: var(--white);
+      }
+
+      .form-message {
+        min-height: 1.3em;
+        margin: 0.6rem 0 0;
+        color: var(--lime);
+        font-size: 0.72rem;
+      }
+
+      .booking-form-card .button {
+        width: 100%;
+        margin-top: 0.25rem;
+        background: var(--coral);
+        color: var(--white);
+      }
+
+      .booking-form-card .button:hover {
+        background: #c9674d;
+      }
+
+      .booking-disclaimer {
+        margin: 0.8rem 0 0;
+        color: rgba(255, 254, 250, 0.62);
+        font-size: 0.63rem;
+        line-height: 1.5;
+      }
+
+      .contact-section {
+        overflow: hidden;
+        background: var(--coral);
+        color: var(--white);
+      }
+
+      .contact-layout {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 2rem;
+      }
+
+      .contact-section .eyebrow {
+        color: var(--white);
+      }
+
+      .contact-section .eyebrow::before {
+        background: var(--lime);
+      }
+
+      .contact-section h2 {
+        max-width: 750px;
+        margin-bottom: 0.8rem;
+        color: var(--white);
+        font-size: clamp(3rem, 6vw, 5.8rem);
+        line-height: 0.98;
+      }
+
+      .contact-section p:not(.eyebrow) {
+        max-width: 520px;
+        margin-bottom: 0;
+        color: rgba(255, 254, 250, 0.82);
+      }
+
+      .contact-button {
+        flex: 0 0 auto;
+        border-color: rgba(255, 254, 250, 0.6);
+        color: var(--white);
+      }
+
+      .contact-button:hover {
+        background: var(--white);
+        color: var(--coral);
+      }
+
+      .site-footer {
+        padding: 2rem 0;
+        background: var(--green-dark);
+        color: rgba(255, 254, 250, 0.68);
+      }
+
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+      }
+
+      .footer-inner .brand {
+        color: var(--white);
+      }
+
+      .footer-inner p {
+        margin: 0;
+        font-size: 0.68rem;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        font-size: 0.68rem;
+      }
+
+      .footer-links a:hover {
+        color: var(--white);
+      }
+
+      @media (max-width: 900px) {
+        .hero-inner {
+          grid-template-columns: 1fr 0.9fr;
+          gap: 2rem;
+        }
+
+        h1 {
+          font-size: clamp(3.4rem, 8vw, 5.2rem);
+        }
+
+        .hero-visual {
+          min-height: 430px;
+        }
+
+        .hero-photo-main {
+          height: 390px;
+        }
+
+        .hero-photo-side {
+          height: 260px;
+        }
+
+        .primary-nav {
+          gap: 0.9rem;
+        }
+
+        .primary-nav a {
+          font-size: 0.7rem;
+        }
+
+        .booking-layout {
+          grid-template-columns: 1fr;
+        }
+
+        .booking-form-card {
+          position: static;
+        }
+      }
+
+      @media (max-width: 700px) {
+        .header-inner,
+        .section-inner,
+        .hero-inner,
+        .footer-inner {
+          width: min(100% - 2rem, 560px);
+        }
+
+        .header-inner {
+          min-height: 72px;
+        }
+
+        .menu-toggle {
+          display: grid;
+          place-items: center;
+        }
+
+        .primary-nav {
+          position: absolute;
+          top: calc(100% + 1px);
+          right: 0;
+          left: 0;
+          display: none;
+          align-items: stretch;
+          padding: 0.7rem 1rem 1rem;
+          border-bottom: 1px solid var(--line);
+          background: var(--paper);
+        }
+
+        .primary-nav.is-open {
+          display: grid;
+          gap: 0.2rem;
+        }
+
+        .primary-nav a {
+          padding: 0.75rem 0.4rem;
+          font-size: 0.85rem;
+        }
+
+        .primary-nav .nav-book {
+          margin-top: 0.25rem;
+          text-align: center;
+        }
+
+        .hero {
+          padding-top: 3.4rem;
+        }
+
+        .hero-inner {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+
+        h1 {
+          max-width: 540px;
+          font-size: clamp(3.6rem, 16vw, 5.6rem);
+        }
+
+        .hero-copy {
+          max-width: 450px;
+          font-size: 0.95rem;
+        }
+
+        .hero-visual {
+          min-height: 380px;
+          grid-template-columns: 1fr 0.7fr;
+          gap: 0.8rem;
+          padding-inline: 0.4rem;
+        }
+
+        .hero-photo-main {
+          height: 370px;
+          min-height: 0;
+        }
+
+        .hero-photo-side {
+          height: 250px;
+        }
+
+        .hero-sticker {
+          top: 2%;
+          right: 24%;
+          width: 73px;
+          font-size: 0.52rem;
+        }
+
+        .hero-sticker span {
+          font-size: 1.1rem;
+        }
+
+        .photo-caption {
+          right: 1%;
+          bottom: 0.5rem;
+          font-size: 0.8rem;
+        }
+
+        .section-heading {
+          display: block;
+          margin-bottom: 1.7rem;
+        }
+
+        .section-heading h2 {
+          margin-bottom: 0.8rem;
+        }
+
+        .section-heading-copy {
+          max-width: 450px;
+        }
+
+        .gallery-grid {
+          grid-template-columns: 1fr;
+          gap: 0.8rem;
+        }
+
+        .gallery-card {
+          min-height: 340px;
+        }
+
+        .gallery-card:nth-child(2) {
+          margin-top: 0;
+        }
+
+        .experience-inner {
+          flex-wrap: wrap;
+          justify-content: flex-start;
+          gap: 0.85rem 1.3rem;
+          font-size: 0.6rem;
+        }
+
+        .about-layout {
+          grid-template-columns: 1fr;
+          gap: 3rem;
+        }
+
+        .about-photo-wrap {
+          width: min(88%, 430px);
+          margin-inline: auto;
+        }
+
+        .about-copy h2,
+        .booking-intro h2 {
+          font-size: clamp(3rem, 12vw, 4rem);
+        }
+
+        .review-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .review-card {
+          min-height: 0;
+        }
+
+        .booking-layout {
+          gap: 1.5rem;
+        }
+
+        .contact-layout {
+          display: block;
+        }
+
+        .contact-section h2 {
+          font-size: clamp(3.2rem, 13vw, 5rem);
+        }
+
+        .contact-button {
+          margin-top: 1.5rem;
+        }
+
+        .footer-inner {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+
+      @media (max-width: 420px) {
+        .announcement {
+          font-size: 0.57rem;
+        }
+
+        .hero-visual {
+          min-height: 325px;
+        }
+
+        .hero-photo-main {
+          height: 315px;
+        }
+
+        .hero-photo-side {
+          height: 215px;
+        }
+
+        .calendar-card {
+          padding: 1rem 0.65rem;
+        }
+
+        .calendar-weekdays,
+        .calendar-days {
+          gap: 0.12rem;
+        }
+
+        .calendar-day {
+          min-height: 51px;
+        }
+
+        .calendar-day-number {
+          font-size: 0.74rem;
+        }
+
+        .calendar-day-status {
+          font-size: 0.41rem;
+        }
+
+        .form-grid {
+          grid-template-columns: 1fr;
+          gap: 0;
+        }
+
+        .form-field.full {
+          grid-column: auto;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <div class="announcement">Photo booth fun for weddings, parties & brand events</div>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#home" aria-label="Crystals Houston Photo Booth home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M12 2.8 14.2 9l6.3-2.1-3.8 5.4 4.4 4.9-6.5-.8L12 22l-2.6-5.6-6.5.8 4.4-4.9-3.8-5.4L9.8 9 12 2.8Z"
+                stroke="currentColor"
+                stroke-width="1.25"
+                stroke-linejoin="round"
+              />
+              <circle cx="12" cy="12.1" r="2.2" stroke="currentColor" stroke-width="1.25" />
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <span class="brand-name">Crystals Houston Photo Booth</span>
+            <span class="brand-caption">Moments Captured</span>
+          </span>
+        </a>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-navigation"
+          aria-label="Open navigation menu"
+        >
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" />
+          </svg>
+        </button>
+
+        <nav class="primary-nav" id="primary-navigation" aria-label="Main navigation">
+          <a href="#gallery">Gallery</a>
+          <a href="#about">Our story</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#availability">Availability</a>
+          <a class="nav-book" href="#availability">Let's book</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <div class="hero-inner">
+          <div class="hero-content">
+            <p class="eyebrow">Good people. Great pictures.</p>
+            <h1 id="hero-title">A little more <em>magic</em> in the moment.</h1>
+            <p class="hero-copy">
+              A thoughtfully styled photo booth that gets everyone laughing, leaning in, and taking
+              home a little piece of the party.
+            </p>
+            <div class="button-row">
+              <a class="button button-primary" href="#availability">
+                Find your date
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M3.5 10h12m-5-5 5 5-5 5"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+              <a class="button button-secondary" href="#gallery">See the gallery</a>
+            </div>
+            <div class="hero-note">
+              <span class="avatar-stack" aria-hidden="true">
+                <span class="avatar">S</span>
+                <span class="avatar">G</span>
+                <span class="avatar">+</span>
+              </span>
+              <span>Made for the people you love being around.</span>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-label="A look at the photo booth experience">
+            <figure class="hero-photo hero-photo-main">
+              <img
+                src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
+                alt="A couple celebrating together at an elegant wedding"
+                fetchpriority="high"
+              />
+            </figure>
+            <figure class="hero-photo hero-photo-side">
+              <img
+                src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&amp;fit=crop&amp;w=700&amp;q=85"
+                alt="A warmly decorated celebration ready for guests"
+              />
+            </figure>
+            <div class="hero-sticker" aria-label="Here for the good times">
+              Here for
+              <span>the fun</span>
+            </div>
+            <div class="photo-caption">Good times look good on you</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="experience-strip" aria-label="Events we serve">
+        <div class="section-inner experience-inner">
+          <span>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path
+                d="M10 2.5v15M2.5 10h15M4.7 4.7l10.6 10.6m0-10.6L4.7 15.3"
+                stroke="currentColor"
+              />
+            </svg>
+            Weddings
+          </span>
+          <span>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path
+                d="M10 2.5v15M2.5 10h15M4.7 4.7l10.6 10.6m0-10.6L4.7 15.3"
+                stroke="currentColor"
+              />
+            </svg>
+            Parties
+          </span>
+          <span>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path
+                d="M10 2.5v15M2.5 10h15M4.7 4.7l10.6 10.6m0-10.6L4.7 15.3"
+                stroke="currentColor"
+              />
+            </svg>
+            Brand events
+          </span>
+          <span>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path
+                d="M10 2.5v15M2.5 10h15M4.7 4.7l10.6 10.6m0-10.6L4.7 15.3"
+                stroke="currentColor"
+              />
+            </svg>
+            Just because
+          </span>
+        </div>
+      </section>
+
+      <section class="section" id="gallery" aria-labelledby="gallery-title">
+        <div class="section-inner">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">The happy place</p>
+              <h2 id="gallery-title">A peek inside <em>the fun.</em></h2>
+            </div>
+            <p class="section-heading-copy">
+              From the first silly pose to the last print of the night, these are the moments worth
+              keeping close.
+            </p>
+          </div>
+          <p class="gallery-note">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path
+                d="M10 2.5a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15Zm0 3.2v4.7m0 3h.01"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+            </svg>
+            Sample stock imagery throughout — swap in your own event photos before launch.
+          </p>
+          <div class="gallery-grid" id="gallery-grid">
+            <figure class="gallery-card">
+              <img
+                src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
+                alt="Friends celebrating together at a lively event"
+                loading="lazy"
+              />
+              <figcaption class="gallery-label">
+                <span>All together now</span>
+                <strong>The party people</strong>
+              </figcaption>
+            </figure>
+            <figure class="gallery-card">
+              <img
+                src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
+                alt="A couple sharing a joyful moment at their wedding"
+                loading="lazy"
+              />
+              <figcaption class="gallery-label">
+                <span>Made for the memories</span>
+                <strong>Wedding day magic</strong>
+              </figcaption>
+            </figure>
+            <figure class="gallery-card">
+              <img
+                src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
+                alt="A crowd enjoying a colorful live event"
+                loading="lazy"
+              />
+              <figcaption class="gallery-label">
+                <span>A little extra sparkle</span>
+                <strong>Big night energy</strong>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="about" aria-labelledby="about-title">
+        <div class="section-inner about-layout">
+          <div class="about-photo-wrap">
+            <figure class="about-photo">
+              <img
+                src="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
+                alt="Guests enjoying a relaxed celebration together"
+                loading="lazy"
+              />
+            </figure>
+            <div class="about-stamp">A good<br />kind of<br />together</div>
+          </div>
+          <div class="about-copy">
+            <p class="eyebrow">A little about us</p>
+            <h2 id="about-title">We believe the best photos happen <em>in between.</em></h2>
+            <p>
+              We’re a small, people-first photo booth team who love making celebrations feel even
+              more like you. Think warm welcomes, a well-styled setup, and a friendly nudge to get
+              in the frame with your favorite people.
+            </p>
+            <p>
+              Tell us what you’re celebrating and we’ll help make the booth feel right at home in
+              your day. Add your real story, service area, and team details here.
+            </p>
+            <div class="about-values">
+              <div class="about-value">
+                <strong>Easygoing</strong>
+                <span>We bring the good energy, not the fuss.</span>
+              </div>
+              <div class="about-value">
+                <strong>Thoughtful</strong>
+                <span>Little details make a big difference.</span>
+              </div>
+            </div>
+            <a class="button button-secondary" href="#contact">Come say hello</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reviews" id="reviews" aria-labelledby="reviews-title">
+        <div class="section-inner">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Kind words</p>
+              <h2 id="reviews-title">Love notes from <em>the dance floor.</em></h2>
+              <span class="review-placeholder-note">Replace with verified client reviews</span>
+            </div>
+            <p class="section-heading-copy">
+              The best part of the job is hearing what the photos and the experience mean to the
+              people who invited us in.
+            </p>
+          </div>
+          <div class="review-grid" id="review-grid">
+            <article class="review-card">
+              <div class="review-status">Review placeholder</div>
+              <blockquote>
+                “Add a real client quote here about what made their photo booth experience special.”
+              </blockquote>
+              <div class="review-author">
+                <span class="review-author-mark" aria-hidden="true">R</span>
+                <span>[Client name] · [Event type]</span>
+              </div>
+            </article>
+            <article class="review-card">
+              <div class="review-status">Review placeholder</div>
+              <blockquote>
+                “Share a genuine note from a host or couple about the people, prints, or little
+                moments.”
+              </blockquote>
+              <div class="review-author">
+                <span class="review-author-mark" aria-hidden="true">J</span>
+                <span>[Client name] · [Event type]</span>
+              </div>
+            </article>
+            <article class="review-card">
+              <div class="review-status">Review placeholder</div>
+              <blockquote>
+                “Add another verified review here. A short, specific detail feels most personal.”
+              </blockquote>
+              <div class="review-author">
+                <span class="review-author-mark" aria-hidden="true">A</span>
+                <span>[Client name] · [Event type]</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section booking-section" id="availability" aria-labelledby="booking-title">
+        <div class="section-inner">
+          <div class="booking-intro">
+            <p class="eyebrow">Let’s make a date</p>
+            <h2 id="booking-title">Your day, <em>your people,</em> your photos.</h2>
+            <p>
+              Choose an open date to start an inquiry. The first of every month is currently marked
+              unavailable; all other future dates are open for requests.
+            </p>
+          </div>
+
+          <div class="booking-layout">
+            <div class="calendar-card" aria-label="Booking availability calendar">
+              <div class="calendar-top">
+                <h3 id="calendar-month" aria-live="polite"></h3>
+                <div class="calendar-controls">
+                  <button type="button" id="previous-month" aria-label="Previous month">
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                      <path
+                        d="m12.5 4.5-5.5 5.5 5.5 5.5"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                  <button type="button" id="next-month" aria-label="Next month">
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                      <path
+                        d="m7.5 4.5 5.5 5.5-5.5 5.5"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="calendar-weekdays" aria-hidden="true">
+                <span>Sun</span>
+                <span>Mon</span>
+                <span>Tue</span>
+                <span>Wed</span>
+                <span>Thu</span>
+                <span>Fri</span>
+                <span>Sat</span>
+              </div>
+              <div
+                class="calendar-days"
+                id="calendar-days"
+                role="group"
+                aria-label="Choose a date"
+              ></div>
+              <div class="calendar-legend" aria-label="Calendar key">
+                <span class="legend-item"><span class="legend-dot"></span>Open</span>
+                <span class="legend-item"><span class="legend-dot booked"></span>Unavailable</span>
+                <span class="legend-item"><span class="legend-dot past"></span>Past</span>
+              </div>
+              <p class="calendar-footnote">
+                Availability is a demo until your real booking calendar is connected.
+              </p>
+            </div>
+
+            <aside class="booking-form-card" id="booking-form" aria-labelledby="booking-form-title">
+              <h3 id="booking-form-title">Tell us a little more.</h3>
+              <p>Pick a date, share a few details, and we’ll be in touch about your celebration.</p>
+              <div class="selected-date" id="selected-date" aria-live="polite">
+                Choose an open date on the calendar
+              </div>
+              <form id="booking-request">
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label for="guest-name">Your name</label>
+                    <input
+                      id="guest-name"
+                      name="name"
+                      type="text"
+                      autocomplete="name"
+                      placeholder="Name"
+                      required
+                    />
+                  </div>
+                  <div class="form-field">
+                    <label for="guest-email">Email address</label>
+                    <input
+                      id="guest-email"
+                      name="email"
+                      type="email"
+                      autocomplete="email"
+                      placeholder="you@example.com"
+                      required
+                    />
+                  </div>
+                  <div class="form-field">
+                    <label for="event-type">What are you celebrating?</label>
+                    <select id="event-type" name="event" required>
+                      <option value="" selected disabled>Choose an event</option>
+                      <option>Wedding</option>
+                      <option>Birthday or party</option>
+                      <option>Brand or company event</option>
+                      <option>Something else</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="event-date">Event date</label>
+                    <input id="event-date" name="date" type="date" required />
+                  </div>
+                  <div class="form-field full">
+                    <label for="event-notes">Anything else we should know? (optional)</label>
+                    <input
+                      id="event-notes"
+                      name="notes"
+                      type="text"
+                      placeholder="Venue, guest count, or your big idea"
+                    />
+                  </div>
+                </div>
+                <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+                <button class="button" type="submit">
+                  Request this date
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path
+                      d="M3.5 10h12m-5-5 5 5-5 5"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+                <p class="booking-disclaimer">
+                  This demo opens a pre-filled email; it does not reserve a date. Replace the sample
+                  booking email in the page code before publishing.
+                </p>
+              </form>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="section contact-section" id="contact" aria-labelledby="contact-title">
+        <div class="section-inner contact-layout">
+          <div>
+            <p class="eyebrow">A question, an idea, a date in mind?</p>
+            <h2 id="contact-title">Let’s make something worth remembering.</h2>
+            <p>
+              Tell us what you’re planning and we’ll help you figure out the next step. We’d love to
+              hear what you have in mind.
+            </p>
+          </div>
+          <a class="button contact-button contact-email" href="mailto:sonicgio06@gmail.com">
+            Email the team
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path
+                d="M3.5 10h12m-5-5 5 5-5 5"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <a class="brand" href="#home" aria-label="Crystals Houston Photo Booth, back to top">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M12 2.8 14.2 9l6.3-2.1-3.8 5.4 4.4 4.9-6.5-.8L12 22l-2.6-5.6-6.5.8 4.4-4.9-3.8-5.4L9.8 9 12 2.8Z"
+                stroke="currentColor"
+                stroke-width="1.25"
+                stroke-linejoin="round"
+              />
+              <circle cx="12" cy="12.1" r="2.2" stroke="currentColor" stroke-width="1.25" />
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <span class="brand-name">Crystals Houston Photo Booth</span>
+            <span class="brand-caption">Moments Captured</span>
+          </span>
+        </a>
+        <p>© <span id="current-year"></span> Crystals Houston Photo Booth.</p>
+        <div class="footer-links">
+          <a href="#gallery">Gallery</a>
+          <a href="#availability">Availability</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const bookingEmail = 'hello@yourbusiness.com';
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      let visibleYear = today.getFullYear();
+      let visibleMonth = today.getMonth();
+      let selectedDate = '';
+
+      const monthLabel = document.querySelector('#calendar-month');
+      const daysContainer = document.querySelector('#calendar-days');
+      const previousMonthButton = document.querySelector('#previous-month');
+      const nextMonthButton = document.querySelector('#next-month');
+      const eventDateInput = document.querySelector('#event-date');
+      const selectedDateLabel = document.querySelector('#selected-date');
+      const formMessage = document.querySelector('#form-message');
+      const bookingForm = document.querySelector('#booking-request');
+      const contactEmailLink = document.querySelector('.contact-email');
+      const menuToggle = document.querySelector('.menu-toggle');
+      const primaryNavigation = document.querySelector('#primary-navigation');
+
+      contactEmailLink.href = `mailto:${bookingEmail}`;
+
+      function localDateString(date) {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
+      }
+
+      function dateFromInput(value) {
+        const [year, month, day] = value.split('-').map(Number);
+        return new Date(year, month - 1, day);
+      }
+
+      function displayDate(date) {
+        return date.toLocaleDateString('en-US', {
+          weekday: 'long',
+          month: 'long',
+          day: 'numeric',
+          year: 'numeric',
+        });
+      }
+
+      function renderPublishedPhotos(photos) {
+        const grid = document.querySelector('#gallery-grid');
+        const note = document.querySelector('.gallery-note');
+        grid.replaceChildren();
+        photos.forEach((photo) => {
+          const figure = document.createElement('figure');
+          const image = document.createElement('img');
+          const caption = document.createElement('figcaption');
+          const kicker = document.createElement('span');
+          const title = document.createElement('strong');
+
+          figure.className = 'gallery-card';
+          image.src = photo.url;
+          image.alt = photo.alt_text;
+          image.loading = 'lazy';
+          caption.className = 'gallery-label';
+          kicker.textContent = 'A moment worth keeping';
+          title.textContent = photo.caption || 'Celebration memories';
+          caption.append(kicker, title);
+          figure.append(image, caption);
+          grid.append(figure);
+        });
+        note.hidden = true;
+      }
+
+      function renderPublishedReviews(reviews) {
+        const grid = document.querySelector('#review-grid');
+        const note = document.querySelector('.review-placeholder-note');
+        grid.replaceChildren();
+        reviews.forEach((review) => {
+          const article = document.createElement('article');
+          const rating = document.createElement('div');
+          const quote = document.createElement('blockquote');
+          const author = document.createElement('div');
+          const initial = document.createElement('span');
+          const label = document.createElement('span');
+
+          article.className = 'review-card';
+          rating.className = 'review-status';
+          rating.setAttribute('aria-label', `${review.rating} out of 5 stars`);
+          rating.textContent = `${'★'.repeat(review.rating)}${'☆'.repeat(5 - review.rating)}`;
+          quote.textContent = `“${review.quote}”`;
+          author.className = 'review-author';
+          initial.className = 'review-author-mark';
+          initial.setAttribute('aria-hidden', 'true');
+          initial.textContent = review.client_name.trim().charAt(0).toUpperCase();
+          label.textContent = `${review.client_name} · ${review.event_type}`;
+          author.append(initial, label);
+          article.append(rating, quote, author);
+          grid.append(article);
+        });
+        note.hidden = true;
+      }
+
+      async function loadPublishedContent() {
+        try {
+          const response = await fetch('/api/public-content');
+          if (!response.ok) throw new Error(`Content request failed (${response.status}).`);
+          const content = await response.json();
+          if (Array.isArray(content.photos) && content.photos.length > 0) {
+            renderPublishedPhotos(content.photos);
+          }
+          if (Array.isArray(content.reviews) && content.reviews.length > 0) {
+            renderPublishedReviews(content.reviews);
+          }
+        } catch (error) {
+          console.warn(
+            'Public content could not be loaded from the local management server.',
+            error,
+          );
+        }
+      }
+
+      function renderCalendar() {
+        const firstOfMonth = new Date(visibleYear, visibleMonth, 1);
+        const daysInMonth = new Date(visibleYear, visibleMonth + 1, 0).getDate();
+        const monthStart = new Date(today.getFullYear(), today.getMonth(), 1);
+
+        monthLabel.textContent = firstOfMonth.toLocaleDateString('en-US', {
+          month: 'long',
+          year: 'numeric',
+        });
+        previousMonthButton.disabled = firstOfMonth <= monthStart;
+        daysContainer.replaceChildren();
+
+        for (let blank = 0; blank < firstOfMonth.getDay(); blank += 1) {
+          const emptyCell = document.createElement('span');
+          emptyCell.setAttribute('aria-hidden', 'true');
+          daysContainer.append(emptyCell);
+        }
+
+        for (let day = 1; day <= daysInMonth; day += 1) {
+          const date = new Date(visibleYear, visibleMonth, day);
+          const dateValue = localDateString(date);
+          const isBooked = day === 1;
+          const isPast = date < today;
+          const button = document.createElement('button');
+          const number = document.createElement('span');
+          const status = document.createElement('span');
+
+          button.type = 'button';
+          button.className = 'calendar-day';
+          button.classList.add(isBooked ? 'is-booked' : isPast ? 'is-past' : 'is-open');
+          if (dateValue === selectedDate) button.classList.add('is-selected');
+          if (dateValue === localDateString(today)) button.classList.add('is-today');
+          button.disabled = isBooked || isPast;
+          button.setAttribute('aria-pressed', String(dateValue === selectedDate));
+          button.setAttribute(
+            'aria-label',
+            `${displayDate(date)}, ${isBooked ? 'unavailable' : isPast ? 'in the past' : 'open'}`,
+          );
+          button.title = isBooked ? 'Unavailable' : isPast ? 'Past date' : 'Request this date';
+
+          number.className = 'calendar-day-number';
+          number.textContent = String(day);
+          status.className = 'calendar-day-status';
+          status.textContent = isBooked ? 'Booked' : isPast ? 'Past' : 'Open';
+          button.append(number, status);
+
+          if (!button.disabled) {
+            button.addEventListener('click', () => selectDate(dateValue));
+          }
+          daysContainer.append(button);
+        }
+      }
+
+      function selectDate(dateValue) {
+        selectedDate = dateValue;
+        const date = dateFromInput(dateValue);
+        eventDateInput.value = dateValue;
+        selectedDateLabel.textContent = `Selected: ${displayDate(date)}`;
+        formMessage.textContent = '';
+        renderCalendar();
+        document.querySelector('#booking-form').scrollIntoView({
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'auto'
+            : 'smooth',
+          block: 'nearest',
+        });
+      }
+
+      previousMonthButton.addEventListener('click', () => {
+        if (visibleMonth === 0) {
+          visibleMonth = 11;
+          visibleYear -= 1;
+        } else {
+          visibleMonth -= 1;
+        }
+        renderCalendar();
+      });
+
+      nextMonthButton.addEventListener('click', () => {
+        if (visibleMonth === 11) {
+          visibleMonth = 0;
+          visibleYear += 1;
+        } else {
+          visibleMonth += 1;
+        }
+        renderCalendar();
+      });
+
+      eventDateInput.min = localDateString(today);
+      eventDateInput.addEventListener('change', () => {
+        const dateValue = eventDateInput.value;
+        if (!dateValue) return;
+
+        const date = dateFromInput(dateValue);
+        if (date.getDate() === 1) {
+          selectedDate = '';
+          selectedDateLabel.textContent = 'Choose an open date on the calendar';
+          formMessage.textContent =
+            'The first of each month is unavailable. Please choose another date.';
+          renderCalendar();
+          return;
+        }
+        if (date < today) {
+          selectedDate = '';
+          selectedDateLabel.textContent = 'Choose an open date on the calendar';
+          formMessage.textContent = 'Please choose a future date.';
+          renderCalendar();
+          return;
+        }
+
+        selectedDate = dateValue;
+        selectedDateLabel.textContent = `Selected: ${displayDate(date)}`;
+        formMessage.textContent = '';
+        visibleYear = date.getFullYear();
+        visibleMonth = date.getMonth();
+        renderCalendar();
+      });
+
+      bookingForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const formData = new FormData(bookingForm);
+        const dateValue = String(formData.get('date') || '');
+        if (!dateValue) {
+          formMessage.textContent = 'Please choose an open event date.';
+          return;
+        }
+
+        const date = dateFromInput(dateValue);
+        if (date.getDate() === 1) {
+          formMessage.textContent =
+            'The first of each month is unavailable. Please choose another date.';
+          return;
+        }
+        if (date < today) {
+          formMessage.textContent = 'Please choose a future date.';
+          return;
+        }
+
+        const subject = `Photo booth inquiry — ${displayDate(date)}`;
+        const body = [
+          `Name: ${formData.get('name')}`,
+          `Email: ${formData.get('email')}`,
+          `Event: ${formData.get('event')}`,
+          `Date: ${displayDate(date)}`,
+          `Notes: ${formData.get('notes') || 'None'}`,
+        ].join('\n');
+
+        formMessage.textContent =
+          'Your email app will open with your inquiry. Your date is not reserved until confirmed.';
+        window.location.href = `mailto:${bookingEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      });
+
+      menuToggle.addEventListener('click', () => {
+        const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+        menuToggle.setAttribute('aria-expanded', String(!isOpen));
+        menuToggle.setAttribute(
+          'aria-label',
+          isOpen ? 'Open navigation menu' : 'Close navigation menu',
+        );
+        primaryNavigation.classList.toggle('is-open', !isOpen);
+      });
+
+      primaryNavigation.addEventListener('click', (event) => {
+        if (event.target instanceof HTMLAnchorElement) {
+          menuToggle.setAttribute('aria-expanded', 'false');
+          menuToggle.setAttribute('aria-label', 'Open navigation menu');
+          primaryNavigation.classList.remove('is-open');
+        }
+      });
+
+      document.querySelector('#current-year').textContent = String(new Date().getFullYear());
+      renderCalendar();
+      loadPublishedContent();
+    </script>
+  </body>
+</html>
